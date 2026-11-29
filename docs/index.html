@@ -3,28 +3,231 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moreboxed</title>
+  <title>Moreboxed — local VMs for AI agents</title>
+  <meta name="description" content="Moreboxed is a macOS app for creating and managing local Linux and macOS VMs, streamlined for AI agent sandboxing. Public beta.">
+  <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .content {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .masthead {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .masthead img {
+      width: 128px;
+      height: 128px;
+      border-radius: 28px;
+    }
+    .masthead h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+    .masthead .tagline {
+      margin: 0.25rem 0 0;
+      font-size: 1.25rem;
+      opacity: 0.7;
+    }
+    .content h2 {
+      margin-top: 2rem;
+    }
+    .content ul {
+      padding-left: 1.5rem;
+    }
+    .content figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .content figure img {
+      max-width: 100%;
+      height: auto;
+    }
+    .content pre {
+      margin: 0.5rem 0;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.4;
+    }
+    @media (prefers-color-scheme: dark) {
+      .content pre {
+        background: #1c1c1e;
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      .content pre {
+        background: #f2f2f7;
+      }
+    }
+  </style>
 </head>
 <body>
-  <img src="assets/icon.png" alt="Moreboxed" width="256px"/>
-  <h2>moreboxed</h2>
+  <div class="content">
+    <header class="masthead">
+      <img src="assets/icon.png" alt="Moreboxed" width="128" height="128">
+      <div>
+        <h1>moreboxed</h1>
+        <p class="tagline">Public beta</p>
+      </div>
+    </header>
 
-  <p>A MacOS app to create and manage local VMs for AI agent sandboxing. Native, small, fast and really streamlined.</p>
+    <h2>What is it?</h2>
+    <p>Moreboxed is a macOS app providing local virtual machines optimized and streamlined for AI agent use.</p>
+    <p> We believe running AI agents directly on your computers is a real risk. These agents can and sometimes do install random stuff, view your private information (which ends up in someone lab's training data) and more. We believe running them in an appropriate sandbox is crucial.</p>
+    <p>It's made by Murat (<a href="https://x.com/morew4rd">@morew4rd</a> on X, github and gmail) and Nic (<a href="https://x.com/z0rbn">@z0rbn</a> on X, <a href="https://github.com/Zorbn">@Zorbn</a> on github) to scratch our own itch. Hopefully it helps you too.</p>
+
 
     <figure>
-        <img src="assets/moreboxed-create-vm-carbonfax.png" width="1000"
-             alt="Create VM sheet: guest type, image, CPU and memory, with the host VM list behind it">
-    </figure>
-
-    <figure>
+      <center>
+        <div>Agent running inside a VM</div>
         <img src="assets/moreboxed-terminal-ultradark.png" width="1000"
-             alt="Moreboxed window with an agent session running inside a VM">
+             alt="Agent CLI running inside a Moreboxed VM">
+      </center>
     </figure>
-  <br />
 
-  <p>By Murat (<a href="https://x.com/morew4rd">@morew4rd</a>, email: morew4rd at gmail dot com) and Nic (<a href="https://x.com/z0rbn">@z0rbn</a>)</p>
-  <p>Talk to one of us if you'd like to join our private beta. </p>
+    <h2 id="download">Download</h2>
+    <p>Moreboxed is in public beta. Grab the zip (unzip and move it to your Applications folder) or install with Homebrew.
+      The app is properly codesigned and notarized by Apple.</p>
+    <ul>
+      <li>Download zip: <span id="latest-link">loading…</span></li>
+      <li>Homebrew installation:
+<pre>
+  brew tap moreboxed/tap
+  brew install moreboxed
+</pre>
+      </li>
+      <li>
+        Questions or feedback? Join our discord: <a href="https://discord.gg/TtBBEmu894" target="_blank">https://discord.gg/TtBBEmu894</a>
+      </li>
+      <li>
+        You can report bugs on <a href="github.com/moreboxed/issues" target="_blank">https://github.com/moreboxed/issues</a>
+      </li>
+    </ul>
 
+    <h2>TL;DR</h2>
+    <p>
+      We handle everything (image downloads, VM creation and unattended setup, SSH key generation and deployment,
+      local DNS, and optionally agent installation) to bring you local Mac and Linux VMS. Once installed, quickly open an SSH connection with a single click
+      using the built-in terminal. Or start a Mac VM in GUI mode for desktop agents. Enable shared folders (optionally readonly), setup environment variables and more.
+    </p>
+
+    <h2>VMs and connectivity</h2>
+    <ul>
+      <li><strong>Linux VMs</strong> — Ubuntu, Debian, Fedora, and others via cloud-init images. Automatic disk resizing, user creation, and SSH key setup.</li>
+      <li><strong>macOS VMs</strong> — Uses Apple's restore images (IPSWs). Full unattended setup automation on first boot, with optional cache acceleration for subsequent VMs using the same image and credentials.</li>
+      <li>One-click SSH terminal, with integrated terminals (libghostty and SwiftTerm)</li>
+    </ul>
+
+    <h3>Shared folders, env vars</h3>
+    <ul>
+      <li>Per-VM shared folders with read/write or read-only access</li>
+      <li>Shared folder presets (save a host path once, attach to any VM)</li>
+      <li>Per-VM environment variables</li>
+      <li>Environment variable presets (apply common env vars to any VM)</li>
+      <li>Agent and tooling setup scripts that run automatically after VM creation</li>
+    </ul>
+
+    <h3>Images</h3>
+    <ul>
+      <li>Built-in image browser and downloader for Linux cloud images</li>
+      <li>macOS IPSW download and management</li>
+      <li>Download progress tracking with stall detection</li>
+      <li>Image deletion</li>
+    </ul>
+
+    <h3>macOS cache</h3>
+    <p>After a macOS VM completes its first full installation, the resulting disk state is cached by default. Creating another VM with the same OS, version, and username will restore from cache instead of re-running the 12–15 minute installation.</p>
+    <p>Caches are listed in the GUI with size and creation date, and can be deleted individually.</p>
+
+    <h2>System requirements</h2>
+    <ul>
+      <li>Apple Silicon</li>
+      <li>8 GB RAM. 16 GB recommended.</li>
+      <li>30+ GB free space</li>
+      <li>macOS 14.0 or later. Sequoia or Tahoe recommended.</li>
+    </ul>
+
+    <h2>Screenshots</h2>
+
+    <h3>Host view</h3>
+    <figure>
+      <center>
+        <div>Host view — VMs, shared folder presets, env var presets and the image library</div>
+        <img src="assets/moreboxed-host-view-carbonfax.png" width="1000"
+             alt="Moreboxed host view listing VMs, presets and downloaded images">
+      </center>
+    </figure>
+
+    <h3>Creating a VM</h3>
+    <figure>
+      <center>
+        <div>Create VM — hardware and credentials</div>
+        <img src="assets/moreboxed-create-vm-carbonfax.png" width="1000"
+             alt="Create VM sheet with guest type, image version and hardware settings">
+      </center>
+    </figure>
+
+    <figure>
+      <center>
+        <div>Create VM — light theme</div>
+        <img src="assets/moreboxed-create-vm-light.png" width="1000"
+             alt="Create VM sheet with guest type, image version and hardware settings in the light theme">
+      </center>
+    </figure>
+
+    <h3>VM view</h3>
+    <figure>
+      <center>
+        <div>VM view — status, details, shared folders and env vars</div>
+        <img src="assets/moreboxed-vm-view-carbonfax.png" width="1000"
+             alt="VM view showing status, details, shared folders and environment variables">
+      </center>
+    </figure>
+
+    <figure>
+      <center>
+        <div>VM view — running VM with several shared folders</div>
+        <img src="assets/moreboxed-vm-view-ultradark.png" width="1000"
+             alt="VM view of a running VM with shared folders in the ultradark theme">
+      </center>
+    </figure>
+
+    <figure>
+      <center>
+        <div>VM view — purplepeter theme</div>
+        <img src="assets/moreboxed-vm-view-purplepeter.png" width="1000"
+             alt="VM view in the purplepeter theme">
+      </center>
+    </figure>
+
+    <h3>Terminal</h3>
+    <figure>
+      <center>
+        <div>Terminal — carbonfax theme</div>
+        <img src="assets/moreboxed-terminal-carbonfax.png" width="1000"
+             alt="Terminal running an agent inside a VM, carbonfax theme">
+      </center>
+    </figure>
+  </div>
+<script>
+  fetch('https://raw.githubusercontent.com/moreboxed/releases/main/docs/versions.json')
+    .then(r => r.json())
+    .then(data => {
+      const el = document.getElementById('latest-link');
+      if (el && data.download_url) {
+        el.innerHTML = '<a href="' + data.download_url + '">Moreboxed-' + (data.version || 'latest') + '.zip</a>';
+      }
+    })
+    .catch(() => {
+      const el = document.getElementById('latest-link');
+      if (el) el.textContent = 'unavailable';
+    });
+</script>
 </body>
 </html>
