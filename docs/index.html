@@ -55,6 +55,12 @@
       overflow-x: auto;
       line-height: 1.4;
     }
+    .content code {
+      font-size: 0.95em;
+    }
+    .content pre code {
+      font-size: inherit;
+    }
     @media (prefers-color-scheme: dark) {
       .content pre {
         background: #1c1c1e;
@@ -122,6 +128,7 @@
       <li><strong>Linux VMs</strong> — Ubuntu, Debian, Fedora, and others via cloud-init images. Automatic disk resizing, user creation, and SSH key setup.</li>
       <li><strong>macOS VMs</strong> — Uses Apple's restore images (IPSWs). Full unattended setup automation on first boot, with optional cache acceleration for subsequent VMs using the same image and credentials.</li>
       <li>One-click SSH terminal, with integrated terminals (libghostty and SwiftTerm)</li>
+      <li>Running VMs are reachable from the host as <code>&lt;vm-name&gt;.local</code> — no setup required. Open <code>http://myvm.local:8080</code> in your browser or <code>ssh dev@myvm.local</code> directly.</li>
     </ul>
 
     <h3>Shared folders, env vars</h3>
@@ -131,6 +138,7 @@
       <li>Per-VM environment variables</li>
       <li>Environment variable presets (apply common env vars to any VM)</li>
       <li>Agent and tooling setup scripts that run automatically after VM creation</li>
+      <li>Change CPU count and RAM on an existing VM from the GUI (VM must be stopped)</li>
     </ul>
 
     <h3>Images</h3>
@@ -153,16 +161,31 @@
       <li>macOS 14.0 or later. Sequoia or Tahoe recommended.</li>
     </ul>
 
-    <h2>Screenshots</h2>
+    <h2 id="cli">Command line</h2>
+    <p>
+      Everything the GUI does is also available from the command line through <code>mb</code>, which ships inside the app bundle.
+      Enable it once with <strong>Moreboxed → Install CLI</strong> and it's on your PATH. Script VM creation, wait for a VM to come up, run commands in it, and tear it down when you're done.
+    </p>
+<pre>
+  mb download-image linux-cloud-init ubuntu
+  mb create linux-cloud-init myvm ubuntu --cpu 4 --memory 8g
+  mb start myvm
+  mb wait-for myvm running
+  mb exec myvm whoami
+  mb shell myvm                     # interactive shell
+  mb stop myvm
+</pre>
+    <p>Some things worth knowing about:</p>
+    <ul>
+      <li><code>mb exec</code>, <code>mb copy-to</code> / <code>mb copy-from</code> — run commands and move files in and out of a VM without opening a terminal.</li>
+      <li><code>mb add-share</code>, <code>mb add-env</code> and the matching preset commands — the same shared folder and environment variable features as the GUI, scriptable.</li>
+      <li><code>mb run-scripts</code> — install agents and tooling into an existing VM, same as the setup scripts in the Create VM sheet.</li>
+      <li><code>mb start myvm --gui</code> — boot a macOS or Linux VM with a display window, for desktop agents.</li>
+      <li><code>--json</code> on most commands, plus <code>mb show-ip</code>, for use in scripts and CI.</li>
+      <li><code>mb help</code> lists every command; <code>mb show-examples</code> has a copy-pasteable walkthrough.</li>
+    </ul>
 
-    <h3>Host view</h3>
-    <figure>
-      <center>
-        <div>Host view — VMs, shared folder presets, env var presets and the image library</div>
-        <img src="assets/moreboxed-host-view-carbonfax.png" width="1000"
-             alt="Moreboxed host view listing VMs, presets and downloaded images">
-      </center>
-    </figure>
+    <h2>Screenshots</h2>
 
     <h3>Creating a VM</h3>
     <figure>
@@ -178,6 +201,15 @@
         <div>Create VM — light theme</div>
         <img src="assets/moreboxed-create-vm-light.png" width="1000"
              alt="Create VM sheet with guest type, image version and hardware settings in the light theme">
+      </center>
+    </figure>
+
+    <h3>Host view</h3>
+    <figure>
+      <center>
+        <div>Host view — VMs, shared folder presets, env var presets and the image library</div>
+        <img src="assets/moreboxed-host-view-carbonfax.png" width="1000"
+             alt="Moreboxed host view listing VMs, presets and downloaded images">
       </center>
     </figure>
 
